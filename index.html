@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold — Public short links</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffbea;--ink:#093b30;--lime:#dcff78;--muted:#bfdbcc}
+body{margin:0;color:var(--paper);background:#093b30;font:16px/1.45 Arial,sans-serif}
+main{max-width:1160px;margin:auto;width:88%}
+header,footer,.brand,.flex,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:24px 0;border-bottom:1px solid #ffffff38}
+.brand{font-size:34px;letter-spacing:-2px;font-weight:800;gap:8px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;font-weight:bold;padding:10px 0}
+button:hover,a:hover{opacity:.8}
+button:focus-visible,a:focus-visible{outline:3px solid #f99c68;outline-offset:3px}
+header button{font-size:15px}
+.intro{display:grid;grid-template-columns:58% 42%;align-items:center;padding:clamp(34px,6vh,82px) 0 38px}
+h1{font-size:clamp(62px,8.25vw,110px);line-height:.93;letter-spacing:-.079em;margin:0 0 22px;font-weight:750}
+em{font:italic 1.06em/.94 Georgia,serif;color:var(--lime);letter-spacing:-.07em}
+p{margin:0}
+.intro p{font-size:clamp(17px,1.6vw,21px);color:#d5e9db;max-width:440px}
+.art{width:110%;margin-left:-7%;pointer-events:none}
+form{color:var(--ink);background:var(--paper);padding:25px 30px 23px;border-radius:5px;position:relative;box-shadow:0 7px 0 #aec9aa}
+label,small{font:700 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:1.4px}
+.bar{margin:9px 0 14px;gap:0;border:2px solid var(--ink);background:#fff;border-radius:4px;overflow:hidden}
+.bar:focus-within{outline:3px solid #83bb99;outline-offset:2px}
+input{min-width:0;flex:1;border:none;background:transparent;font-size:19px;outline:none;padding:20px 16px}
+.bar svg{margin-left:18px}
+.primary{background:var(--lime);border-left:2px solid var(--ink);align-self:stretch;padding:16px 27px;font-size:18px}
+button:disabled{cursor:wait;opacity:.65}
+.note{color:#456051;font-size:14px}
+a{color:inherit;text-underline-offset:3px}
+#error{color:#98260d;font-weight:bold}
+#error:not(:empty){margin-top:12px}
+#result{border-top:1px dashed #72907c;margin-top:20px;padding-top:18px}
+#short{font-size:clamp(20px,3vw,32px);letter-spacing:-.045em;font-weight:bold;overflow-wrap:anywhere}
+.actions button,dialog button{background:var(--ink);color:white;border-radius:4px;padding:13px 18px}
+.actions button+button{background:transparent;color:var(--ink);border:1px solid}
+footer{padding:35px 0;color:var(--muted);font-size:14px}
+#status{display:flex;align-items:center;gap:9px}
+#status:before{content:'';width:9px;height:9px;border-radius:50%;background:#ff9873}
+#status.ok:before{background:#83fa9b}
+dialog{border:none;border-radius:6px;max-width:min(92vw,470px);background:var(--paper);color:var(--ink);padding:30px}
+dialog::backdrop{background:#001b16aa}
+dialog h2{margin:0 0 14px;font-size:30px;letter-spacing:-1px}
+dialog p{margin-bottom:18px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+main{width:91%}header{padding:14px 0}.intro{position:relative;display:block;padding:40px 0 23px}
+h1{font-size:clamp(47px,10vw,73px);margin-bottom:20px}
+.art{position:absolute;right:-3%;top:25px;width:39%}
+.intro p{max-width:95%;font-size:16px}
+form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
+.bar svg{display:none}input{width:100%;font-size:16px;padding:15px 12px}
+.primary{border:0;border-top:2px solid var(--ink);padding:14px}
+.actions button{flex:1}.note,footer{font-size:13px}footer{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="40" height="38" viewBox="0 0 40 38" aria-hidden="true"><path fill="#dcff78" d="M2 1H40L27 14H15V25L2 37Z"/><path fill="#89c88c" d="M15 14H33L21 26H15Z"/><path fill="#fffbea" d="M2 1L15 14V25L2 37Z"/></svg>Fold</div>
+<button id="help">How it works ↗</button>
+</header>
+<section class="intro">
+<div><h1>Fold it.<br><em>Send it.</em></h1>
+<p>Turn a long web address into a short link anyone can open.</p></div>
+<svg class="art" viewBox="0 0 510 304" aria-hidden="true">
+<defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle fill="#083d33" r="1.4" cx="2" cy="2"/></pattern></defs>
+<path d="M-12 232C98 293 196 232 132 180C78 137 30 246 147 261Q237 273 288 173" stroke="#dcff78" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round" fill="none"/>
+<path d="M111 85L481 20 330 284 257 196 189 230 184 148Z" fill="#042e24"/>
+<path fill="#fffbea" d="M92 81L472 8 199 148Z"/>
+<path fill="#77b89d" d="M199 148L472 8 194 226Z"/>
+<path fill="url(#dots)" d="M199 148L472 8 194 226Z"/>
+<path fill="#377763" d="M194 226L230 159 308 163Z"/>
+<path fill="#dcff78" d="M230 159L472 8 327 265Z"/>
+<path fill="#f5ffbe" d="M230 159L472 8 323 239Z"/>
+<path fill="#dcff78" d="M65 36l5 17 17 5-17 5-5 17-5-17-17-5 17-5zM431 180l4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/>
+<circle cx="465" cy="222" r="4" fill="#fffbea"/>
+</svg>
+</section>
+<form id="form">
+<label for="url">Destination URL</label>
+<div class="bar">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 11l-3 3a4 4 0 005.7 5.7l3-3M16 13l3-3a4 4 0 00-5.7-5.7l-3 3"/></svg>
+<input id="url" required type="url" placeholder="https://example.com/your-long-link" maxlength="5000" autocomplete="off" aria-describedby="privacy">
+<button class="primary" id="submit">Create public link ↗</button>
+</div>
+<p class="note" id="privacy">Sent to <a href="https://is.gd/terms.php" target="_blank" rel="noreferrer">is.gd</a> when you create a link. Use public URLs only. Links can’t be edited or deleted.</p>
+<p id="error" role="alert"></p>
+<div id="result" hidden aria-live="polite">
+<small>Public link</small>
+<div class="flex"><a id="short" target="_blank" rel="noreferrer"></a><div class="actions"><button id="copy" type="button">Copy link</button><button type="button" id="share" hidden>Share ↗</button></div></div>
+</div>
+</form>
+<footer><span id="status">Checking connection</span><span>Public links work with Fold closed.</span></footer>
+</main>
+<dialog id="guide"><h2>How it works</h2>
+<p>Paste the full address of a public page. Avoid password resets, private documents and sign-in links.</p>
+<p>Choose <b>Create public link</b>. Fold sends this address to is.gd and saves the result on this computer.</p>
+<p>Copy the new <b>https://is.gd/…</b> link. Anyone with it can follow the redirect. Access restrictions on the original page still apply.</p>
+<button id="close">Got it</button></dialog>
+<script src="/app.js"></script>
+</body></html>
