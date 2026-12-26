@@ -1,6 +1,8 @@
 # Fold
 
-Turn a public web address into a short link you can share. Fold runs on your computer and uses [is.gd](https://is.gd/) for the redirect, so recipients can open the link after you close the app.
+[**Open Fold online**](https://nahom-taye.github.io/fold/)
+
+Create a short link or download a QR code for a public URL. The live site runs in your browser. Choose **Create QR only** to skip is.gd and encode the original link on your device.
 
 ## Quick start
 
@@ -16,7 +18,7 @@ python run.py
 2. Paste a public URL and select **Create public link**.
 3. Copy the **is.gd** address, scan the QR code or select **Download PNG**. The address starting with 127.0.0.1 only opens the editor on your machine.
 
-## How it works
+## How the Python version works
 
 - The browser submits the destination to a local Python HTTP server.
 - The server checks the address and looks for a previously saved result in SQLite.

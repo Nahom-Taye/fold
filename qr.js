@@ -1514,7 +1514,10 @@ module.exports = QRUtil;
 
   const QRCode = load('index');
   return function render(canvas, url) {
-    if (!/^https:\/\/is\.gd\/[a-zA-Z0-9_]+$/.test(url)) throw Error('Invalid short link');
+    const address = new URL(url);
+    if (!/^https?:$/.test(address.protocol) || address.username || address.password ||
+        address.hostname === '127.0.0.1' || address.hostname === 'localhost' || url.length > 2300)
+      throw Error('Invalid short link');
     const code = new QRCode(0, load('QRErrorCorrectLevel').M);
     code.addData(url);
     code.make();

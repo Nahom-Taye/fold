@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>Fold — Public short links</title>
 <style>
 *{box-sizing:border-box}
@@ -61,6 +62,9 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 #qr{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:20px}
 #qr canvas{width:198px;max-width:100%;height:auto;image-rendering:pixelated}
 #qr a{display:inline-block;margin-top:8px;font-weight:bold;color:var(--ink)}
+#direct{text-decoration:underline;text-underline-offset:4px;margin-bottom:4px}
+#short{min-width:0}
+.actions{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -71,7 +75,7 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 </header>
 <section class="intro">
 <div><h1>Fold it.<br><em>Send it.</em></h1>
-<p>Turn a long web address into a short link anyone can open.</p></div>
+<p>Shorten a link or turn it into a QR code.</p></div>
 <svg class="art" viewBox="0 0 510 304" aria-hidden="true">
 <defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle fill="#083d33" r="1.4" cx="2" cy="2"/></pattern></defs>
 <path d="M-12 232C98 293 196 232 132 180C78 137 30 246 147 261Q237 273 288 173" stroke="#dcff78" stroke-width="3" stroke-dasharray="8 10" stroke-linecap="round" fill="none"/>
@@ -93,10 +97,11 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 <input id="url" required type="url" placeholder="https://example.com/your-long-link" maxlength="5000" autocomplete="off" aria-describedby="privacy">
 <button class="primary" id="submit">Create public link ↗</button>
 </div>
-<p class="note" id="privacy">Sent to <a href="https://is.gd/terms.php" target="_blank" rel="noreferrer">is.gd</a> when you create a link. Use public URLs only. Links can’t be edited or deleted.</p>
+<button type="submit" id="direct">Create QR only</button>
+<p class="note" id="privacy">Shortening sends the address to <a href="https://is.gd/terms.php" target="_blank" rel="noreferrer">is.gd</a>. QR only keeps it on this device. Use public links only.</p>
 <p id="error" role="alert"></p>
 <div id="result" hidden aria-live="polite">
-<small>Public link</small>
+<small id="kind">Public link</small>
 <div class="flex"><a id="short" target="_blank" rel="noreferrer"></a><div class="actions"><button id="copy" type="button">Copy link</button><button type="button" id="share" hidden>Share ↗</button></div></div>
 <div id="qr" hidden>
   <canvas id="code" role="img" aria-label="QR code for the public link"></canvas>
@@ -108,9 +113,9 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 </main>
 <dialog id="guide"><h2>How it works</h2>
 <p>Paste the full address of a public page. Avoid password resets, private documents and sign-in links.</p>
-<p>Choose <b>Create public link</b>. Fold sends this address to is.gd and saves the result on this computer.</p>
-<p>Copy the new <b>https://is.gd/…</b> link. Anyone with it can follow the redirect. Access restrictions on the original page still apply.</p>
+<p>Choose <b>Create public link</b>. Fold sends the address to is.gd. Short links are public and cannot be edited or deleted.</p>
+<p>Copy the new <b>https://is.gd/…</b> link. Scan the code or download the PNG. Access restrictions on the original page still apply.</p>
 <button id="close">Got it</button></dialog>
-<script src="/qr.js"></script>
-<script src="/app.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
 </body></html>
