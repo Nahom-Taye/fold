@@ -41,6 +41,11 @@ class LinkTests(unittest.TestCase):
         self.assertIn(b"Fold", request("/")[1])
         self.assertTrue(json.loads(request("/health")[1])["ready"])
         self.assertEqual(request("/app.js")[0].status, 200)
+        response, script = request("/qr.js")
+        self.assertEqual(response.status, 200)
+        self.assertEqual(response.getheader("Content-Type"), "text/javascript")
+        self.assertIn(b"const FoldQR", script)
+        self.assertEqual(request("/studio.sqlite")[0].status, 404)
         url = "https://example.com/test?one=1&two=2"
         with patch("public_links.create", return_value="https://is.gd/example") as create:
             for _ in range(2):

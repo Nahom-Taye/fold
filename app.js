@@ -19,17 +19,20 @@ async function checkServer() {
 }
 checkServer();
 
-field.oninput = () => {
+function resetResult() {
+  el('qr').hidden = true;
+  el('download').removeAttribute('href');
+  el('code').width = 0;
   result.hidden = true;
   error.textContent = '';
-};
+}
+field.oninput = resetResult;
 
 el('form').onsubmit = async event => {
   event.preventDefault();
   const button = el('submit');
   if (button.disabled) return;
-  result.hidden = true;
-  error.textContent = '';
+  resetResult();
   button.disabled = true;
   button.textContent = 'Creating…';
   const original = field.value;
@@ -41,8 +44,8 @@ el('form').onsubmit = async event => {
       method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({url:destination.href}),signal:AbortSignal.timeout(18000)
     });
-    if (original !== field.value) return;
     const data = await response.json();
+    if (original !== field.value) return;
     if (!response.ok) throw Error(data.error);
     if (typeof data !== 'string' || !/^https:\/\/is\.gd\/[a-zA-Z0-9_]+$/.test(data))
       throw Error('No public link was returned.');
@@ -50,7 +53,16 @@ el('form').onsubmit = async event => {
     el('copy').textContent = 'Copy link';
     el('share').hidden = !navigator.share;
     result.hidden = false;
+    try {
+      const download = el('download');
+      download.href = FoldQR(el('code'), data);
+      download.download = 'fold-' + data.split('/').pop() + '.png';
+      el('qr').hidden = false;
+    } catch {
+      error.textContent = 'QR code unavailable. You can still copy the link.';
+    }
   } catch (e) {
+    if (original !== field.value) return;
     error.textContent = e.name === 'SyntaxError' ? 'Restart Fold to load the public link service.' : e.message;
   } finally {
     button.disabled = false;

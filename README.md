@@ -14,7 +14,7 @@ python run.py
 
 1. Open [Fold](http://127.0.0.1:5173/) if your browser does not open automatically.
 2. Paste a public URL and select **Create public link**.
-3. Copy the returned **is.gd** address. The address starting with 127.0.0.1 only opens the editor on your machine.
+3. Copy the **is.gd** address, scan the QR code or select **Download PNG**. The address starting with 127.0.0.1 only opens the editor on your machine.
 
 ## How it works
 
@@ -22,6 +22,7 @@ python run.py
 - The server checks the address and looks for a previously saved result in SQLite.
 - On a cache miss, it requests a public short link from is.gd over HTTPS and stores the result locally.
 - The browser shows the short link with a copy button and a share button on supported devices.
+- Fold draws the QR code in your browser from the short link, including on cache hits. No separate QR service is contacted. The bundled encoder in [qr.js](qr.js) includes its license notices.
 
 ## Privacy and limitations
 
@@ -33,6 +34,9 @@ The local database stores destinations in plain text. It is excluded from Git. D
 
 ```sh
 python links_test.py
+node qr.test.js
 ```
 
-The tests use a temporary database and simulated provider responses. They check duplicate submissions, private address rejection, redirects, unknown codes and server health without publishing real links.
+The QR tests require Node.js 18 or later. Running Fold itself only requires Python and a browser.
+
+The Python tests use a temporary database and simulated provider responses. They check duplicate submissions, private address rejection, redirects, unknown codes and server health without publishing real links.

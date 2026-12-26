@@ -45,7 +45,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
         if self.path=='/': return self.reply((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
-        if self.path=='/app.js':
+        if self.path in ('/app.js', '/qr.js'):
             return self.reply((ROOT/self.path[1:]).read_bytes(),'text/javascript')
         self.send_error(404)
     def do_POST(self):
