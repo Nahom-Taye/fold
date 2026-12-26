@@ -58,6 +58,9 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 .primary{border:0;border-top:2px solid var(--ink);padding:14px}
 .actions button{flex:1}.note,footer{font-size:13px}footer{flex-wrap:wrap}
 }
+#qr{display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:20px}
+#qr canvas{width:198px;max-width:100%;height:auto;image-rendering:pixelated}
+#qr a{display:inline-block;margin-top:8px;font-weight:bold;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -95,6 +98,10 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 <div id="result" hidden aria-live="polite">
 <small>Public link</small>
 <div class="flex"><a id="short" target="_blank" rel="noreferrer"></a><div class="actions"><button id="copy" type="button">Copy link</button><button type="button" id="share" hidden>Share ↗</button></div></div>
+<div id="qr" hidden>
+  <canvas id="code" role="img" aria-label="QR code for the public link"></canvas>
+  <div><strong>Scan to open</strong><br><a id="download" download>Download PNG</a></div>
+</div>
 </div>
 </form>
 <footer><span id="status">Checking connection</span><span>Public links work with Fold closed.</span></footer>
@@ -104,5 +111,6 @@ form{padding:18px}.bar,.flex{flex-direction:column;align-items:stretch}
 <p>Choose <b>Create public link</b>. Fold sends this address to is.gd and saves the result on this computer.</p>
 <p>Copy the new <b>https://is.gd/…</b> link. Anyone with it can follow the redirect. Access restrictions on the original page still apply.</p>
 <button id="close">Got it</button></dialog>
+<script src="/qr.js"></script>
 <script src="/app.js"></script>
 </body></html>
