@@ -97,3 +97,36 @@ test('clears stale downloads and preserves copying after canvas failure', async 
   assert.equal(copied, sample);
 });
 
+
+test('delayed copy and share feedback cannot overwrite a newer QR result', async () => {
+  const nodes = {};
+  const getElementById = id => nodes[id] ??= {
+    classList: {add() {}},
+    removeAttribute(key) { delete this[key]; }
+  };
+  let copied, failed;
+  const context = {
+    document: {getElementById}, URL, location: {protocol:'https:'},
+    navigator: {
+      clipboard: {writeText: () => new Promise(resolve => { copied = resolve; })},
+      share: () => new Promise((resolve, reject) => { failed = reject; })
+    },
+    FoldQR: (_, url) => url
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('./app.js'), 'utf8'), context);
+  async function direct(url) {
+    nodes.url.value = url;
+    nodes.url.oninput();
+    await nodes.form.onsubmit({preventDefault() {}, submitter: getElementById('direct')});
+    assert.equal(nodes.download.href, url);
+  }
+  await direct('https://example.org/first');
+  const copy = nodes.copy.onclick();
+  const share = nodes.share.onclick();
+  await direct('https://example.org/second');
+  copied();
+  failed(Error('Share unavailable'));
+  await Promise.all([copy, share]);
+  assert.equal(nodes.copy.textContent, 'Copy link');
+  assert.equal(nodes.error.textContent, '');
+});

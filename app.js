@@ -67,7 +67,9 @@ async function shorten(url) {
 }
 
 
+let resultVersion = 0;
 function resetResult() {
+  resultVersion++;
   el('qr').hidden = true;
   el('download').removeAttribute('href');
   el('code').width = 0;
@@ -118,14 +120,18 @@ el('form').onsubmit = async event => {
   }
 };
 el('copy').onclick = async () => {
+  const version = resultVersion;
   try {
     await navigator.clipboard.writeText(link.href);
+    if (version !== resultVersion) return;
     el('copy').textContent = 'Copied ✓';
   } catch {
+    if (version !== resultVersion) return;
     error.textContent = 'Select the public link and copy it manually.';
   }
 };
 el('share').onclick = async () => {
+  const version = resultVersion;
   try { await navigator.share({url: link.href}); }
-  catch (e) { if (e.name !== 'AbortError') error.textContent = 'Use Copy link to share instead.'; }
+  catch (e) { if (version === resultVersion && e.name !== 'AbortError') error.textContent = 'Use Copy link to share instead.'; }
 };
